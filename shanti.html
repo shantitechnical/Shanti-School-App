@@ -2,865 +2,839 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#174ea6">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174ea6">
-<title>Shanti Secondary School App</title>
+
+<title>Shanti Secondary School | Smart School</title>
 
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#174ea6">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 
 <style>
-:root{
- --primary:#2459b3;
- --primary2:#3978dc;
- --bg:#f2f5fb;
- --card:#ffffff;
- --text:#19243a;
- --muted:#738096;
- --line:#e5eaf2;
- --green:#15966b;
- --red:#dc5151;
- --orange:#df902b;
+:root {
+  --primary: #174ea6;
+  --primary-light: #eaf1ff;
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --text: #17243a;
+  --muted: #718096;
+  --border: #e5eaf2;
+  --sidebar: #ffffff;
 }
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,Helvetica,sans-serif;
- background:var(--bg);color:var(--text);
+
+body.dark {
+  --bg: #101827;
+  --card: #1c293b;
+  --text: #f1f5f9;
+  --muted: #a4b1c2;
+  --border: #344155;
+  --sidebar: #172235;
+  --primary-light: #263b5c;
 }
-body.dark{
- --bg:#111827;--card:#1f2937;--text:#f1f5f9;
- --muted:#aab5c6;--line:#374151;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{max-width:1200px;margin:auto;min-height:100vh}
-.topbar{
- background:var(--card);padding:15px 20px;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--line);
- position:sticky;top:0;z-index:10;
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: .2s;
 }
-.brand{display:flex;align-items:center;gap:11px}
-.logo{
- background:var(--primary);color:white;width:43px;height:43px;
- display:grid;place-items:center;border-radius:13px;font-size:23px;
+
+button {
+  cursor: pointer;
+  font: inherit;
 }
-.brand h2{font-size:16px;margin:0}
-.brand small{color:var(--muted);font-size:11px}
-.top-actions{display:flex;gap:8px}
-.iconbtn{
- border:1px solid var(--line);background:var(--card);
- color:var(--text);padding:10px;border-radius:10px;
+
+.app {
+  display: flex;
+  min-height: 100vh;
 }
-.content{padding:22px 20px 100px}
-.page{display:none}
-.page.active{display:block;animation:fade .2s}
-@keyframes fade{from{opacity:.5}to{opacity:1}}
-.welcome{
- background:linear-gradient(120deg,#17458f,#4288ec);
- color:white;border-radius:18px;padding:25px;margin-bottom:20px;
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 22px 15px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+  z-index: 10;
 }
-.welcome h1{font-size:25px;margin:8px 0}
-.welcome p{margin:0;color:#e2edff;font-size:13px}
-.welcome .date{font-size:12px;color:#dbeafe}
-.grid{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:14px;margin:17px 0;
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 25px;
+  border-bottom: 1px solid var(--border);
 }
-.card{
- background:var(--card);padding:18px;border-radius:14px;
- border:1px solid var(--line);min-width:0;
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: bold;
 }
-.stat-icon{font-size:23px}
-.stat-number{font-size:27px;font-weight:bold;margin:9px 0 3px}
-.stat-label{font-size:12px;color:var(--muted)}
-.section-head{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;flex-wrap:wrap;margin:23px 0 12px;
+
+.brand h2 {
+  font-size: 16px;
 }
-.section-head h2{font-size:19px;margin:0}
-h2{font-size:20px}
-h3{font-size:15px}
-.muted{color:var(--muted);font-size:13px}
-.btn{
- border:0;background:var(--primary);color:white;
- padding:11px 16px;border-radius:9px;font-weight:bold;
+
+.brand p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 4px;
 }
-.btn:hover{opacity:.88}
-.btn.secondary{background:#eaf0fc;color:var(--primary)}
-.btn.danger{background:#fff0f0;color:var(--red)}
-.btn.success{background:#e7f7ef;color:var(--green)}
-.btn.small{padding:7px 10px;font-size:12px}
-input,select,textarea{
- width:100%;padding:11px;border:1px solid var(--line);
- border-radius:9px;background:var(--card);color:var(--text);
- outline:none;margin-top:5px;
+
+.menu-title {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+  margin: 25px 10px 10px;
+  text-transform: uppercase;
 }
-input:focus,textarea:focus,select:focus{border-color:var(--primary2)}
-textarea{resize:vertical;min-height:80px}
-label{font-size:13px;font-weight:bold;display:block;margin-top:12px}
-.form-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+
+.nav-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  background: transparent;
+  text-align: left;
+  margin-bottom: 5px;
+  font-size: 14px;
 }
-.form-actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:570px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);
- font-size:13px}
-th{color:var(--muted);font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.tag{padding:5px 9px;border-radius:20px;font-size:11px;
- background:#eaf0fc;color:var(--primary);display:inline-block}
-.tag.green{background:#e7f7ef;color:var(--green)}
-.tag.red{background:#fff0f0;color:var(--red)}
-.tag.orange{background:#fff4df;color:#a76a10}
-.list-item{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;padding:13px 0;border-bottom:1px solid var(--line);
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: bold;
 }
-.list-item:last-child{border:0}
-.bottom-nav{
- position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(100%,1200px);background:var(--card);
- border-top:1px solid var(--line);display:flex;justify-content:space-around;
- padding:9px 3px max(9px,env(safe-area-inset-bottom));
- z-index:20;
+
+.nav-icon {
+  width: 23px;
+  text-align: center;
+  font-size: 18px;
 }
-.nav-item{
- border:0;background:none;color:var(--muted);
- display:flex;flex-direction:column;align-items:center;
- gap:4px;font-size:10px;min-width:0;flex:1;
+
+/* MAIN */
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 25px 30px 45px;
 }
-.nav-item span:first-child{font-size:21px}
-.nav-item.active{color:var(--primary);font-weight:bold}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.notice-card{border-left:4px solid var(--primary);margin-bottom:12px}
-.quiz-option{
- display:block;border:1px solid var(--line);padding:12px;
- border-radius:9px;margin:8px 0;cursor:pointer;font-weight:normal;
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
 }
-.quiz-option:has(input:checked){background:#eaf0fc;border-color:var(--primary)}
-.quiz-option input{width:auto;margin-right:8px}
-.progress{height:8px;background:var(--line);border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:var(--primary);border-radius:10px}
-.hidden{display:none!important}
-#toast{
- position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
- background:#17243a;color:white;padding:12px 20px;border-radius:9px;
- z-index:50;display:none;font-size:13px;max-width:90%;
+
+.topbar h1 {
+  font-size: 25px;
 }
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:700px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .content{padding:16px 13px 100px}
- .topbar{padding:12px}
- .brand h2{font-size:14px}
- .welcome{padding:21px}
- .welcome h1{font-size:22px}
- .card{padding:14px}
+
+.topbar p {
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 13px;
 }
-@media(max-width:390px){
- .nav-item{font-size:9px}
- .nav-item span:first-child{font-size:18px}
- .grid{gap:8px}
- .stat-number{font-size:23px}
+
+.top-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+
+.profile {
+  width: 39px;
+  height: 39px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.welcome {
+  background: linear-gradient(110deg, #174ea6, #3979d8);
+  color: white;
+  padding: 28px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 9px;
+}
+
+.welcome p {
+  font-size: 14px;
+  opacity: .9;
+  line-height: 1.6;
+}
+
+/* CARDS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 15px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+}
+
+.section-heading span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--primary-light);
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  margin-top: 8px;
+}
+
+/* CONTENT */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px;
+}
+
+.panel h3 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.activity:last-child {
+  border: 0;
+}
+
+.activity-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--primary-light);
+  display: grid;
+  place-items: center;
+}
+
+.activity small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.quick-btn {
+  padding: 17px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  text-align: left;
+}
+
+.quick-btn:hover {
+  border-color: var(--primary);
+}
+
+.quick-btn span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 9px;
+}
+
+.quick-btn strong {
+  font-size: 12px;
+}
+
+/* PAGES */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-intro {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 13px;
+  margin-top: 20px;
+}
+
+.page-intro h2 {
+  margin-bottom: 10px;
+}
+
+.page-intro p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.info-note {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer {
+  color: var(--muted);
+  text-align: center;
+  padding: 30px 10px 10px;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+  display: none;
+}
+
+@media(max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 15px 95px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .topbar p {
+    font-size: 11px;
+  }
+
+  .welcome {
+    padding: 23px 19px;
+  }
+
+  .welcome h2 {
+    font-size: 19px;
+  }
+
+  .stats {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 23px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-menu {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    justify-content: space-around;
+    padding: 9px 3px;
+    z-index: 20;
+  }
+
+  .mobile-menu button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .mobile-menu button.active {
+    color: var(--primary);
+    font-weight: bold;
+  }
+
+  .mobile-menu span {
+    font-size: 19px;
+  }
 }
 </style>
 </head>
 
 <body>
- <script>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="logo">SS</div>
+    <div>
+      <h2>Shanti School</h2>
+      <p>Smart School System</p>
+    </div>
+  </div>
+
+  <p class="menu-title">Main Menu</p>
+
+  <button class="nav-btn active" data-page="dashboard">
+    <span class="nav-icon">🏠</span> Dashboard
+  </button>
+
+  <button class="nav-btn" data-page="students">
+    <span class="nav-icon">👨‍🎓</span> Students
+  </button>
+
+  <button class="nav-btn" data-page="attendance">
+    <span class="nav-icon">📅</span> Attendance
+  </button>
+
+  <button class="nav-btn" data-page="results">
+    <span class="nav-icon">📊</span> Results & Grades
+  </button>
+
+  <p class="menu-title">School Services</p>
+
+  <button class="nav-btn" data-page="teachers">
+    <span class="nav-icon">👨‍🏫</span> Teachers
+  </button>
+
+  <button class="nav-btn" data-page="notices">
+    <span class="nav-icon">📢</span> Notices
+  </button>
+
+  <button class="nav-btn" data-page="learning">
+    <span class="nav-icon">📚</span> E-Learning
+  </button>
+
+  <p class="menu-title">System</p>
+
+  <button class="nav-btn" data-page="settings">
+    <span class="nav-icon">⚙️</span> Settings
+  </button>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <h1 id="pageTitle">Dashboard</h1>
+      <p>Welcome to Shanti Secondary School</p>
+    </div>
+
+    <div class="top-actions">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeButton">
+        🌙 Theme
+      </button>
+      <div class="profile">SS</div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+
+  <section class="page active" id="dashboard">
+
+    <div class="welcome">
+      <h2>Welcome to Shanti Secondary School 👋</h2>
+      <p>
+        Your smart school management platform.
+        Manage school activities from one place.
+      </p>
+    </div>
+
+    <div class="section-heading">
+      <h2>School Overview</h2>
+      <span>Demo statistics</span>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <div class="stat-icon">👨‍🎓</div>
+        <p>Total Students</p>
+        <h2>--</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">👨‍🏫</div>
+        <p>Total Teachers</p>
+        <h2>--</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <p>Attendance</p>
+        <h2>--</h2>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <p>Subjects</p>
+        <h2>--</h2>
+      </div>
+
+    </div>
+
+    <div class="content-grid">
+
+      <div class="panel">
+        <h3>Recent Activities</h3>
+
+        <div class="activity">
+          <div class="activity-icon">🎓</div>
+          <div>
+            School Management System
+            <small>Welcome to the new dashboard</small>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">📢</div>
+          <div>
+            School Notices
+            <small>Notice section is ready for setup</small>
+          </div>
+        </div>
+
+        <div class="activity">
+          <div class="activity-icon">📊</div>
+          <div>
+            Student Reports
+            <small>Results module will be added next</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Quick Actions</h3>
+
+        <div class="quick-actions">
+
+          <button class="quick-btn" onclick="showPage('students')">
+            <span>👨‍🎓</span>
+            <strong>Students</strong>
+          </button>
+
+          <button class="quick-btn" onclick="showPage('attendance')">
+            <span>📅</span>
+            <strong>Attendance</strong>
+          </button>
+
+          <button class="quick-btn" onclick="showPage('results')">
+            <span>📊</span>
+            <strong>Results</strong>
+          </button>
+
+          <button class="quick-btn" onclick="showPage('notices')">
+            <span>📢</span>
+            <strong>Notices</strong>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- OTHER PAGES -->
+
+  <section class="page" id="students">
+    <div class="page-intro">
+      <h2>👨‍🎓 Student Management</h2>
+      <p>Student registration, student profiles, search, edit and delete features.</p>
+      <div class="info-note">
+        Student Management module will be developed in Step 3.
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="attendance">
+    <div class="page-intro">
+      <h2>📅 Attendance Management</h2>
+      <p>Daily attendance, present and absent records and attendance reports.</p>
+      <div class="info-note">
+        Attendance module will be developed in Step 4.
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="results">
+    <div class="page-intro">
+      <h2>📊 Results & Grades</h2>
+      <p>Exam marks, percentage, grades, GPA and student report cards.</p>
+      <div class="info-note">
+        Results module will be developed in Step 5.
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="teachers">
+    <div class="page-intro">
+      <h2>👨‍🏫 Teacher Management</h2>
+      <p>Teacher profiles, subjects and school staff information.</p>
+      <div class="info-note">
+        Teacher Management module will be developed in a later step.
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="notices">
+    <div class="page-intro">
+      <h2>📢 School Notices</h2>
+      <p>School announcements, events and important information.</p>
+      <div class="info-note">
+        Notice Board module will be developed in a later step.
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="learning">
+    <div class="page-intro">
+      <h2>📚 E-Learning</h2>
+      <p>Learning materials, computer lessons, quizzes and educational resources.</p>
+      <div class="info-note">
+        E-Learning module will be developed in a later step.
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="page-intro">
+      <h2>⚙️ Application Settings</h2>
+      <p>Change the appearance of your application using the theme button above.</p>
+      <div class="info-note">
+        Backup, restore, export and additional settings will be added later.
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 Shree Shanti Secondary School
+    <br><br>
+    Developed by Sushil Thapa Magar
+  </footer>
+
+</main>
+</div>
+
+<!-- MOBILE NAVIGATION -->
+
+<nav class="mobile-menu">
+
+  <button class="active" data-page="dashboard">
+    <span>🏠</span>Home
+  </button>
+
+  <button data-page="students">
+    <span>👨‍🎓</span>Students
+  </button>
+
+  <button data-page="attendance">
+    <span>📅</span>Attendance
+  </button>
+
+  <button data-page="results">
+    <span>📊</span>Results
+  </button>
+
+  <button data-page="settings">
+    <span>⚙️</span>Settings
+  </button>
+
+</nav>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selected = document.getElementById(pageId);
+
+  if (!selected) return;
+
+  selected.classList.add("active");
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === pageId
+    );
+  });
+
+  const titles = {
+    dashboard: "Dashboard",
+    students: "Students",
+    attendance: "Attendance",
+    results: "Results & Grades",
+    teachers: "Teachers",
+    notices: "Notices",
+    learning: "E-Learning",
+    settings: "Settings"
+  };
+
+  document.getElementById("pageTitle").textContent =
+    titles[pageId] || "Dashboard";
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+// DARK AND LIGHT MODE
+
+function toggleTheme() {
+
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+
+  localStorage.setItem("shanti-theme", isDark ? "dark" : "light");
+
+  document.getElementById("themeButton").textContent =
+    isDark ? "☀️ Light" : "🌙 Dark";
+}
+
+if (localStorage.getItem("shanti-theme") === "dark") {
+  document.body.classList.add("dark");
+  document.getElementById("themeButton").textContent = "☀️ Light";
+}
+
+// SERVICE WORKER
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("App Ready"))
-      .catch(error => console.error(error));
+      .then(() => console.log("Shanti School PWA Ready"))
+      .catch(error => console.error("Service Worker Error:", error));
   });
 }
-</script>
-<div class="app">
 
-<header class="topbar">
- <div class="brand">
-  <div class="logo">🏫</div>
-  <div>
-   <h2>Shanti Secondary School</h2>
-   <small>Smart School Application</small>
-  </div>
- </div>
- <div class="top-actions">
-  <button class="iconbtn" onclick="toggleTheme()" title="Theme">🌙</button>
-  <button class="iconbtn" onclick="navigate('settings')" title="Settings">⚙️</button>
- </div>
-</header>
-
-<main class="content">
-
-<!-- DASHBOARD -->
-<section class="page active" id="dashboard">
- <div class="welcome">
-  <div class="date" id="today"></div>
-  <h1>Welcome to Shanti School 👋</h1>
-  <p>Your school, your learning, your future.</p>
- </div>
-
- <div class="grid">
-  <div class="card">
-   <div class="stat-icon">👨‍🎓</div>
-   <div class="stat-number" id="totalStudents">0</div>
-   <div class="stat-label">Total Students</div>
-  </div>
-  <div class="card">
-   <div class="stat-icon">📅</div>
-   <div class="stat-number" id="presentCount">0</div>
-   <div class="stat-label">Present Today</div>
-  </div>
-  <div class="card">
-   <div class="stat-icon">📢</div>
-   <div class="stat-number" id="noticeCount">0</div>
-   <div class="stat-label">Notices</div>
-  </div>
-  <div class="card">
-   <div class="stat-icon">📊</div>
-   <div class="stat-number" id="averageGPA">0.00</div>
-   <div class="stat-label">Average GPA</div>
-  </div>
- </div>
-
- <div class="section-head">
-  <h2>Quick Actions</h2>
- </div>
- <div class="grid">
-  <div class="card" onclick="navigate('students')" style="cursor:pointer">
-   <div class="stat-icon">➕</div><h3>Add Student</h3>
-   <p class="muted">Register a new student</p>
-  </div>
-  <div class="card" onclick="navigate('attendance')" style="cursor:pointer">
-   <div class="stat-icon">✅</div><h3>Attendance</h3>
-   <p class="muted">Manage daily attendance</p>
-  </div>
-  <div class="card" onclick="navigate('results')" style="cursor:pointer">
-   <div class="stat-icon">📈</div><h3>Results</h3>
-   <p class="muted">Manage student marks</p>
-  </div>
-  <div class="card" onclick="navigate('quiz')" style="cursor:pointer">
-   <div class="stat-icon">🧠</div><h3>Play Quiz</h3>
-   <p class="muted">Test your knowledge</p>
-  </div>
- </div>
-
- <div class="section-head"><h2>Latest Notices</h2>
-  <button class="btn secondary small" onclick="navigate('notices')">View all</button>
- </div>
- <div class="card" id="dashboardNotices"></div>
-</section>
-
-<!-- STUDENTS -->
-<section class="page" id="students">
- <div class="section-head">
-  <div><h2>👨‍🎓 Students</h2><p class="muted">Manage student records</p></div>
- </div>
- <div class="card">
-  <h3 id="studentFormTitle">Register Student</h3>
-  <form id="studentForm">
-   <input type="hidden" id="editStudentId">
-   <div class="form-grid">
-    <div><label>Full Name *</label><input id="sName" required placeholder="Student name"></div>
-    <div><label>Roll Number *</label><input id="sRoll" required placeholder="Roll number"></div>
-    <div><label>Class *</label><select id="sClass" required>
-     <option value="">Select class</option>
-     <option>Nursery</option><option>1</option><option>2</option>
-     <option>3</option><option>4</option><option>5</option>
-     <option>6</option><option>7</option><option>8</option>
-     <option>9</option><option>10</option><option>11</option><option>12</option>
-    </select></div>
-    <div><label>Section</label><input id="sSection" placeholder="A"></div>
-    <div><label>Gender</label><select id="sGender">
-     <option>Not specified</option><option>Male</option><option>Female</option><option>Other</option>
-    </select></div>
-    <div><label>Guardian Contact</label><input id="sPhone" placeholder="Phone number"></div>
-   </div>
-   <div class="form-actions">
-    <button class="btn" type="submit">Save Student</button>
-    <button class="btn secondary" type="button" onclick="resetStudentForm()">Clear</button>
-   </div>
-  </form>
- </div>
-
- <div class="section-head"><h2>Student List</h2></div>
- <div class="card">
-  <input id="studentSearch" placeholder="🔍 Search name, roll or class..." oninput="renderStudents()">
-  <div class="table-wrap" style="margin-top:15px">
-   <table><thead><tr>
-    <th>Name</th><th>Roll</th><th>Class</th><th>Action</th>
-   </tr></thead><tbody id="studentTable"></tbody></table>
-  </div>
- </div>
-</section>
-
-<!-- ATTENDANCE -->
-<section class="page" id="attendance">
- <div class="section-head"><div><h2>📅 Attendance</h2>
- <p class="muted">Record daily attendance</p></div></div>
- <div class="card">
-  <label>Select Date</label>
-  <input type="date" id="attendanceDate">
-  <p class="muted" style="margin-top:12px">Select a status for each registered student.</p>
-  <div id="attendanceList"></div>
-  <button class="btn" onclick="saveAttendance()">Save Attendance</button>
- </div>
- <div class="section-head"><h2>Attendance Summary</h2></div>
- <div class="card" id="attendanceSummary"></div>
-</section>
-
-<!-- RESULTS -->
-<section class="page" id="results">
- <div class="section-head"><div><h2>📊 Results & Grades</h2>
- <p class="muted">Enter marks and calculate grades</p></div></div>
- <div class="card">
-  <form id="resultForm">
-   <label>Student</label><select id="rStudent" required></select>
-   <label>Subject</label><input id="rSubject" required placeholder="e.g. Computer Science">
-   <label>Full Marks</label><input type="number" id="rFull" value="100" min="1" required>
-   <label>Obtained Marks</label><input type="number" id="rObtained" min="0" required>
-   <button class="btn" type="submit" style="margin-top:15px">Save Result</button>
-  </form>
- </div>
- <div class="section-head"><h2>Result Records</h2></div>
- <div class="card">
-  <div class="table-wrap"><table>
-   <thead><tr><th>Student</th><th>Subject</th><th>Marks</th><th>Grade</th><th>Action</th></tr></thead>
-   <tbody id="resultTable"></tbody>
-  </table></div>
- </div>
-</section>
-
-<!-- NOTICES -->
-<section class="page" id="notices">
- <div class="section-head"><div><h2>📢 Notice Board</h2>
- <p class="muted">School announcements</p></div></div>
- <div class="card">
-  <form id="noticeForm">
-   <label>Notice Title</label><input id="nTitle" required placeholder="Notice title">
-   <label>Description</label><textarea id="nMessage" required placeholder="Write your announcement..."></textarea>
-   <button class="btn" type="submit">Publish Notice</button>
-  </form>
- </div>
- <div class="section-head"><h2>Published Notices</h2></div>
- <div id="noticeList"></div>
-</section>
-
-<!-- LEARNING -->
-<section class="page" id="learning">
- <div class="section-head"><div><h2>📚 E-Learning</h2>
- <p class="muted">Learning resources for students</p></div></div>
- <div class="grid">
-  <div class="card"><div class="stat-icon">💻</div><h3>Computer Science</h3>
-   <p class="muted">Learn about computer fundamentals, hardware, software and programming.</p></div>
-  <div class="card"><div class="stat-icon">🔢</div><h3>Mathematics</h3>
-   <p class="muted">Practice mathematical concepts and problem solving.</p></div>
-  <div class="card"><div class="stat-icon">🔬</div><h3>Science</h3>
-   <p class="muted">Explore science, technology and experiments.</p></div>
-  <div class="card"><div class="stat-icon">📖</div><h3>English</h3>
-   <p class="muted">Improve grammar, vocabulary and communication.</p></div>
- </div>
- <div class="card">
-  <h3>Computer Quick Notes</h3>
-  <p><b>CPU:</b> Central Processing Unit. It executes instructions.</p><hr>
-  <p><b>RAM:</b> Random Access Memory. Temporary working memory.</p><hr>
-  <p><b>HTML:</b> HyperText Markup Language. Structures web pages.</p><hr>
-  <p><b>CSS:</b> Cascading Style Sheets. Styles web pages.</p><hr>
-  <p><b>JavaScript:</b> A programming language for interactive websites.</p>
- </div>
-</section>
-
-<!-- QUIZ -->
-<section class="page" id="quiz">
- <div class="section-head"><div><h2>🧠 Computer Quiz</h2>
- <p class="muted">Test your computer knowledge</p></div></div>
- <div class="card">
-  <div id="quizArea"></div>
-  <button class="btn" onclick="submitQuiz()">Submit Quiz</button>
-  <button class="btn secondary" onclick="startQuiz()">Restart</button>
-  <div id="quizResult" class="hidden" style="margin-top:18px"></div>
- </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section class="page" id="achievements">
- <div class="section-head"><div><h2>🏆 Achievements</h2>
- <p class="muted">Celebrate school success</p></div></div>
- <div class="card">
-  <form id="achievementForm">
-   <label>Achievement Title</label><input id="aTitle" required placeholder="e.g. Science Competition">
-   <label>Description</label><textarea id="aDescription" required placeholder="Achievement details"></textarea>
-   <button class="btn" type="submit">Add Achievement</button>
-  </form>
- </div>
- <div id="achievementList" style="margin-top:15px"></div>
-</section>
-
-<!-- FEEDBACK -->
-<section class="page" id="feedback">
- <div class="section-head"><div><h2>💬 Feedback</h2>
- <p class="muted">Share your experience</p></div></div>
- <div class="card">
-  <form id="feedbackForm">
-   <label>Your Name</label><input id="fName" required placeholder="Your name">
-   <label>Your Message</label><textarea id="fMessage" required placeholder="Write your feedback"></textarea>
-   <label>Rating</label><select id="fRating">
-    <option value="5">★★★★★ Excellent</option>
-    <option value="4">★★★★ Very Good</option>
-    <option value="3">★★★ Good</option>
-    <option value="2">★★ Needs Improvement</option>
-    <option value="1">★ Poor</option>
-   </select>
-   <button class="btn" type="submit">Submit Feedback</button>
-  </form>
- </div>
- <div class="section-head"><h2>Visitor Responses</h2></div>
- <div id="feedbackList"></div>
-</section>
-
-<!-- SETTINGS -->
-<section class="page" id="settings">
- <div class="section-head"><div><h2>⚙️ Settings</h2>
- <p class="muted">Application and data management</p></div></div>
- <div class="card">
-  <h3>Appearance</h3>
-  <p class="muted">Change application theme.</p>
-  <button class="btn secondary" onclick="toggleTheme()">🌙 Toggle Dark / Light Mode</button>
- </div>
- <div class="card" style="margin-top:14px">
-  <h3>Data Backup</h3>
-  <p class="muted">Download your school data as a JSON file.</p>
-  <button class="btn" onclick="backupData()">⬇ Export Backup</button>
-  <label>Restore Backup</label>
-  <input type="file" id="restoreFile" accept=".json,application/json">
-  <button class="btn secondary" onclick="restoreData()">Restore Data</button>
- </div>
- <div class="card" style="margin-top:14px">
-  <h3>Application Information</h3>
-  <p class="muted">Shanti Secondary School Smart Application</p>
-  <p class="muted">Version 1.0 | HTML, CSS and JavaScript</p>
-  <p class="muted">Developed by Sushil Thapa Magar</p>
- </div>
- <div class="card" style="margin-top:14px">
-  <h3>Reset Application Data</h3>
-  <p class="muted">This permanently deletes saved records in this browser.</p>
-  <button class="btn danger" onclick="resetAll()">Reset All Data</button>
- </div>
-</section>
-
-<footer>
- Shanti Secondary School | Smart School Application<br>
- Developed by Sushil Thapa Magar
-</footer>
-</main>
-
-<nav class="bottom-nav">
- <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span>🏠</span>Home</button>
- <button class="nav-item" data-page="students" onclick="navigate('students')"><span>👨‍🎓</span>Students</button>
- <button class="nav-item" data-page="attendance" onclick="navigate('attendance')"><span>📅</span>Attend</button>
- <button class="nav-item" data-page="results" onclick="navigate('results')"><span>📊</span>Results</button>
- <button class="nav-item" data-page="notices" onclick="navigate('notices')"><span>📢</span>Notices</button>
- <button class="nav-item" data-page="more" onclick="navigate('more')"><span>☰</span>More</button>
-</nav>
-<div id="toast"></div>
-</div>
-
-<script>
-// DATABASE
-const DBKEY='shantiSchoolDatabaseV1';
-const defaults={
- students:[],attendance:{},results:[],notices:[],
- achievements:[],feedback:[],theme:'light'
-};
-let db;
-try{
- db={...defaults,...JSON.parse(localStorage.getItem(DBKEY)||'{}')};
-}catch(e){db={...defaults};}
-
-function saveDB(){
- try{
-  localStorage.setItem(DBKEY,JSON.stringify(db));
-  return true;
- }catch(e){
-  toast('Storage full or unavailable. Export your data.');
-  return false;
- }
-}
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function toast(message){
- const el=document.getElementById('toast');
- el.textContent=message;el.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>el.style.display='none',2600);
-}
-function today(){
- const d=new Date();
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-document.getElementById('today').textContent=
- new Date().toLocaleDateString('en-NP',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-document.getElementById('attendanceDate').value=today();
-
-// NAVIGATION
-function navigate(page){
- if(page==='more'){
-  const options=['learning','quiz','achievements','feedback','settings'];
-  const choice=prompt('More modules:\n1. E-Learning\n2. Quiz\n3. Achievements\n4. Feedback\n5. Settings\n\nEnter number:');
-  const map={'1':'learning','2':'quiz','3':'achievements','4':'feedback','5':'settings'};
-  if(map[choice])navigate(map[choice]);
-  return;
- }
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const target=document.getElementById(page);
- if(!target)return;
- target.classList.add('active');
- document.querySelectorAll('.nav-item').forEach(b=>{
-  b.classList.toggle('active',b.dataset.page===page);
- });
- window.scrollTo({top:0,behavior:'smooth'});
- renderAll();
-}
-function toggleTheme(){
- db.theme=db.theme==='dark'?'light':'dark';
- document.body.classList.toggle('dark',db.theme==='dark');
- saveDB();
-}
-
-// STUDENTS
-function resetStudentForm(){
- document.getElementById('studentForm').reset();
- document.getElementById('editStudentId').value='';
- document.getElementById('studentFormTitle').textContent='Register Student';
-}
-document.getElementById('studentForm').addEventListener('submit',e=>{
- e.preventDefault();
- const editId=document.getElementById('editStudentId').value;
- const student={
-  id:editId||id(),name:document.getElementById('sName').value.trim(),
-  roll:document.getElementById('sRoll').value.trim(),
-  cls:document.getElementById('sClass').value,
-  section:document.getElementById('sSection').value.trim(),
-  gender:document.getElementById('sGender').value,
-  phone:document.getElementById('sPhone').value.trim()
- };
- if(db.students.some(s=>s.roll.toLowerCase()===student.roll.toLowerCase()&&s.cls===student.cls&&s.id!==editId)){
-  toast('This roll number already exists in this class.');return;
- }
- if(editId){
-  db.students=db.students.map(s=>s.id===editId?student:s);
-  toast('Student updated.');
- }else{
-  db.students.push(student);toast('Student registered.');
- }
- saveDB();resetStudentForm();renderAll();
-});
-function editStudent(studentId){
- const s=db.students.find(x=>x.id===studentId);if(!s)return;
- document.getElementById('editStudentId').value=s.id;
- document.getElementById('sName').value=s.name;
- document.getElementById('sRoll').value=s.roll;
- document.getElementById('sClass').value=s.cls;
- document.getElementById('sSection').value=s.section;
- document.getElementById('sGender').value=s.gender;
- document.getElementById('sPhone').value=s.phone;
- document.getElementById('studentFormTitle').textContent='Edit Student';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function deleteStudent(studentId){
- if(!confirm('Delete this student record?'))return;
- db.students=db.students.filter(s=>s.id!==studentId);
- saveDB();renderAll();toast('Student deleted.');
-}
-function renderStudents(){
- const search=(document.getElementById('studentSearch')?.value||'').toLowerCase();
- const rows=db.students.filter(s=>
-  [s.name,s.roll,s.cls,s.section].join(' ').toLowerCase().includes(search)
- );
- document.getElementById('studentTable').innerHTML=rows.length?rows.map(s=>`
- <tr>
- <td><b>${esc(s.name)}</b></td><td>${esc(s.roll)}</td>
- <td>${esc(s.cls)} ${esc(s.section)}</td>
- <td><div class="actions">
- <button class="btn secondary small" onclick="editStudent('${s.id}')">Edit</button>
- <button class="btn danger small" onclick="deleteStudent('${s.id}')">Delete</button>
- </div></td></tr>`).join(''):
- '<tr><td colspan="4" class="empty">No students found.</td></tr>';
-}
-
-// ATTENDANCE
-function renderAttendance(){
- const date=document.getElementById('attendanceDate').value||today();
- const saved=db.attendance[date]||{};
- const list=document.getElementById('attendanceList');
- if(!db.students.length){
-  list.innerHTML='<div class="empty">Register students first.</div>';
- }else{
-  list.innerHTML=db.students.map(s=>`
-  <div class="list-item">
-   <div><b>${esc(s.name)}</b><br><small class="muted">Roll: ${esc(s.roll)} | Class ${esc(s.cls)}</small></div>
-   <select id="att_${s.id}" style="width:125px">
-    ${['Present','Absent','Late'].map(v=>
-    `<option ${((saved[s.id]||'Present')===v)?'selected':''}>${v}</option>`).join('')}
-   </select>
-  </div>`).join('');
- }
- const counts={Present:0,Absent:0,Late:0};
- Object.values(saved).forEach(v=>{if(counts[v]!==undefined)counts[v]++});
- document.getElementById('attendanceSummary').innerHTML=
- `<p>🟢 Present: ${counts.Present}</p>
- <p>🔴 Absent: ${counts.Absent}</p>
- <p>🟠 Late: ${counts.Late}</p>`;
-}
-document.getElementById('attendanceDate').addEventListener('change',renderAttendance);
-function saveAttendance(){
- const date=document.getElementById('attendanceDate').value;
- if(!date){toast('Select a date.');return}
- const records={};
- db.students.forEach(s=>{
-  const el=document.getElementById('att_'+s.id);
-  if(el)records[s.id]=el.value;
- });
- db.attendance[date]=records;
- saveDB();renderAttendance();renderDashboard();
- toast('Attendance saved.');
-}
-
-// RESULTS
-function renderResultOptions(){
- const select=document.getElementById('rStudent');
- const previous=select.value;
- select.innerHTML='<option value="">Select student</option>'+
- db.students.map(s=>`<option value="${s.id}">${esc(s.name)} (Roll ${esc(s.roll)})</option>`).join('');
- if(db.students.some(s=>s.id===previous))select.value=previous;
-}
-function grade(p){
- if(p>=90)return'A+';
- if(p>=80)return'A';
- if(p>=70)return'B+';
- if(p>=60)return'B';
- if(p>=50)return'C+';
- if(p>=40)return'C';
- if(p>=35)return'D';
- return'NG';
-}
-document.getElementById('resultForm').addEventListener('submit',e=>{
- e.preventDefault();
- const sid=document.getElementById('rStudent').value;
- const full=Number(document.getElementById('rFull').value);
- const marks=Number(document.getElementById('rObtained').value);
- if(!sid){toast('Register and select a student first.');return}
- if(!Number.isFinite(full)||!Number.isFinite(marks)||full<=0||marks<0||marks>full){
-  toast('Enter valid marks.');return;
- }
- const s=db.students.find(x=>x.id===sid);
- db.results.push({
-  id:id(),sid,name:s.name,subject:document.getElementById('rSubject').value.trim(),
-  full,marks,percentage:marks/full*100
- });
- saveDB();e.target.reset();document.getElementById('rFull').value=100;
- renderAll();toast('Result saved.');
-});
-function deleteResult(rid){
- if(!confirm('Delete this result?'))return;
- db.results=db.results.filter(r=>r.id!==rid);saveDB();renderAll();
-}
-function renderResults(){
- document.getElementById('resultTable').innerHTML=db.results.length?
- db.results.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.subject)}</td>
- <td>${r.marks}/${r.full} (${r.percentage.toFixed(1)}%)</td>
- <td><span class="tag ${r.percentage>=40?'green':'red'}">${grade(r.percentage)}</span></td>
- <td><button class="btn danger small" onclick="deleteResult('${r.id}')">Delete</button></td></tr>`).join(''):
- '<tr><td colspan="5" class="empty">No result records.</td></tr>';
-}
-
-// NOTICES
-document.getElementById('noticeForm').addEventListener('submit',e=>{
- e.preventDefault();
- db.notices.push({
-  id:id(),title:document.getElementById('nTitle').value.trim(),
-  message:document.getElementById('nMessage').value.trim(),
-  date:new Date().toLocaleDateString()
- });
- saveDB();e.target.reset();renderAll();toast('Notice published.');
-});
-function deleteNotice(nid){
- if(!confirm('Delete this notice?'))return;
- db.notices=db.notices.filter(n=>n.id!==nid);saveDB();renderAll();
-}
-function renderNotices(){
- const list=document.getElementById('noticeList');
- list.innerHTML=db.notices.length?db.notices.slice().reverse().map(n=>`
- <div class="card notice-card">
- <div class="list-item"><b>${esc(n.title)}</b>
- <button class="btn danger small" onclick="deleteNotice('${n.id}')">Delete</button></div>
- <p>${esc(n.message)}</p><small class="muted">${esc(n.date)}</small>
- </div>`).join(''):'<div class="card empty">No notices published yet.</div>';
-}
-
-// QUIZ
-const quiz=[
- ['What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Control Program Unit'],0],
- ['Which language structures web pages?',['CSS','HTML','SQL'],1],
- ['What is the brain of a computer?',['Mouse','CPU','Printer'],1],
- ['What does RAM stand for?',['Random Access Memory','Read Access Machine','Run Active Memory'],0],
- ['Which is an input device?',['Monitor','Printer','Keyboard'],2],
- ['What does AI stand for?',['Artificial Intelligence','Automatic Internet','Applied Input'],0],
- ['Which company develops Windows?',['Google','Microsoft','Apple'],1],
- ['Which number system do computers use?',['Decimal','Binary','Roman'],1]
-];
-let quizAnswers={};
-function startQuiz(){
- quizAnswers={};
- document.getElementById('quizResult').classList.add('hidden');
- document.getElementById('quizArea').innerHTML=quiz.map((q,i)=>`
- <div class="question">
- <b>${i+1}. ${esc(q[0])}</b>
- ${q[1].map((o,j)=>`<label class="quiz-option">
- <input type="radio" name="quiz${i}" value="${j}"
- onchange="quizAnswers[${i}]=${j}"> ${esc(o)}</label>`).join('')}
- </div>`).join('');
-}
-function submitQuiz(){
- let score=0;
- quiz.forEach((q,i)=>{if(quizAnswers[i]===q[2])score++});
- const el=document.getElementById('quizResult');
- el.classList.remove('hidden');
- el.innerHTML=`<h3>🎉 Your Result</h3>
- <div class="stat-number">${score}/${quiz.length}</div>
- <div class="progress"><div style="width:${score/quiz.length*100}%"></div></div>
- <p>You scored ${(score/quiz.length*100).toFixed(0)}%.</p>
- <p>${score>=6?'Excellent work!':score>=4?'Good effort!':'Keep practicing!'}</p>`;
-}
-
-// ACHIEVEMENTS
-document.getElementById('achievementForm').addEventListener('submit',e=>{
- e.preventDefault();
- db.achievements.push({
-  id:id(),title:document.getElementById('aTitle').value.trim(),
-  description:document.getElementById('aDescription').value.trim()
- });
- saveDB();e.target.reset();renderAll();toast('Achievement added.');
-});
-function deleteAchievement(aid){
- if(!confirm('Delete achievement?'))return;
- db.achievements=db.achievements.filter(a=>a.id!==aid);saveDB();renderAll();
-}
-function renderAchievements(){
- document.getElementById('achievementList').innerHTML=db.achievements.length?
- db.achievements.map(a=>`<div class="card" style="margin-bottom:12px">
- <div class="list-item"><h3>🏆 ${esc(a.title)}</h3>
- <button class="btn danger small" onclick="deleteAchievement('${a.id}')">Delete</button></div>
- <p class="muted">${esc(a.description)}</p></div>`).join(''):
- '<div class="card empty">No achievements added yet.</div>';
-}
-
-// FEEDBACK
-document.getElementById('feedbackForm').addEventListener('submit',e=>{
- e.preventDefault();
- db.feedback.push({
-  id:id(),name:document.getElementById('fName').value.trim(),
-  message:document.getElementById('fMessage').value.trim(),
-  rating:Number(document.getElementById('fRating').value),
-  date:new Date().toLocaleDateString()
- });
- saveDB();e.target.reset();renderAll();toast('Feedback submitted. Thank you!');
-});
-function renderFeedback(){
- document.getElementById('feedbackList').innerHTML=db.feedback.length?
- db.feedback.slice().reverse().map(f=>`<div class="card" style="margin-bottom:10px">
- <b>${esc(f.name)}</b><p style="color:#d99a21">${'★'.repeat(f.rating)}</p>
- <p>${esc(f.message)}</p><small class="muted">${esc(f.date)}</small></div>`).join(''):
- '<div class="card empty">No feedback received yet.</div>';
-}
-
-// DASHBOARD
-function renderDashboard(){
- document.getElementById('totalStudents').textContent=db.students.length;
- const present=Object.values(db.attendance[today()]||{}).filter(v=>v==='Present').length;
- document.getElementById('presentCount').textContent=present;
- document.getElementById('noticeCount').textContent=db.notices.length;
- const avg=db.results.length?
- db.results.reduce((sum,r)=>sum+r.percentage,0)/db.results.length:0;
- document.getElementById('averageGPA').textContent=(avg/25).toFixed(2);
- const notices=document.getElementById('dashboardNotices');
- notices.innerHTML=db.notices.length?
- db.notices.slice(-3).reverse().map(n=>`
- <div class="list-item"><div><b>${esc(n.title)}</b>
- <p class="muted">${esc(n.date)}</p></div><span>📢</span></div>`).join(''):
- '<p class="empty">No announcements yet.</p>';
-}
-
-// BACKUP AND RESTORE
-function backupData(){
- const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;a.download='Shanti-School-Backup.json';a.click();
- URL.revokeObjectURL(url);toast('Backup downloaded.');
-}
-function restoreData(){
- const file=document.getElementById('restoreFile').files[0];
- if(!file){toast('Choose a JSON backup first.');return}
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   const keys=['students','attendance','results','notices','achievements','feedback'];
-   if(!data||!keys.every(k=>data[k]!==undefined))throw Error('Invalid backup');
-   if(!confirm('Restore backup? Current data will be replaced.'))return;
-   db={...defaults,...data};
-   saveDB();renderAll();toast('Backup restored.');
-  }catch(e){toast('Invalid backup file.');}
- };
- reader.readAsText(file);
-}
-function resetAll(){
- if(!confirm('Permanently delete ALL school application data?'))return;
- if(!confirm('Are you absolutely sure? Download a backup first if needed.'))return;
- db={...defaults};saveDB();renderAll();toast('Application data reset.');
-}
-
-// RENDER EVERYTHING
-function renderAll(){
- renderStudents();
- renderAttendance();
- renderResultOptions();
- renderResults();
- renderNotices();
- renderAchievements();
- renderFeedback();
- renderDashboard();
-}
-document.body.classList.toggle('dark',db.theme==='dark');
-startQuiz();
-renderAll();
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", async () => {
-    try {
-      await navigator.serviceWorker.register("./sw.js");
-      console.log("Shanti School App is ready!");
-    } catch (error) {
-      console.error("Service Worker Error:", error);
-    }
-  });
-}
 </script>
 
 </body>
